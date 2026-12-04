@@ -221,5 +221,11 @@
     "Scalable application architecture",
     "Interactive 3D web experiences",
     "Browser-based media processing"
-  ]
+  ],
+  "coding_platforms": {
+    "leetcode_count": null,
+    "codechef_count": null,
+    "geeksforgeeks_count": null,
+    "hackerrank_count": null
+  }
 }
