@@ -20,7 +20,7 @@
 <p align="center"><img src="profile/cards/08-activity-ribbon.svg" alt="Contribution activity" width="100%"/></p>
 <p align="center"><img src="profile/cards/09-trophy-cabinet.svg" alt="Trophy cabinet" width="100%"/></p>
 <p align="center"><img src="profile/cards/10-achievements.svg" alt="GitHub achievements" width="100%"/></p>
-<p align="center"><img src="profile/cards/11-coding-platforms.svg" alt="Competitive programming" width="100%"/></p>
+<!-- <p align="center"><img src="profile/cards/11-coding-platforms.svg" alt="Competitive programming" width="100%"/></p> -->
 <p align="center"><img src="profile/cards/12-projects.svg" alt="Selected projects" width="100%"/></p>
 <p align="center">
 <a href="https://github.com/Bhogyaan"><img src="profile/cards/13-btn-github.svg" alt="GitHub" width="13.4%"/></a>
