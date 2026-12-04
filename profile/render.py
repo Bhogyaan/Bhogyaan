@@ -305,32 +305,6 @@ def scrape_achievements(data: dict[str, object]) -> None:
     data["achievement_source"] = "SAMPLE ACHIEVEMENTS"
 
 
-def load_avatar() -> tuple[str | None, list[str], str]:
-    if STATIC:
-        return None, ["#FF8A3D", "#FFD45C", "#8FD694", "#FF9EB1"], "SAMPLE AVATAR"
-    try:
-        req = urllib.request.Request(f"https://avatars.githubusercontent.com/{urllib.parse.quote(USER)}?size=256",
-                                     headers={"User-Agent": "Bhogyaan-profile-cards"})
-        with urllib.request.urlopen(req, timeout=20) as response:
-            raw = response.read()
-        from PIL import Image
-        image = Image.open(io.BytesIO(raw)).convert("RGB")
-        image.thumbnail((220, 220))
-        thumb = Image.new("RGB", (220, 220), "#26292E")
-        thumb.paste(image, ((220 - image.width) // 2, (220 - image.height) // 2))
-        colors: list[str] = []
-        for y in range(21):
-            for x in range(22):
-                r, g, b = thumb.getpixel((int((x + .5) * 10), int((y + .5) * 10)))
-                colors.append(f"#{r:02X}{g:02X}{b:02X}")
-        encoded_image = io.BytesIO()
-        image.save(encoded_image, format="PNG")
-        return "data:image/png;base64," + base64.b64encode(encoded_image.getvalue()).decode("ascii"), colors, "GITHUB AVATAR"
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-        print(f"Avatar unavailable; using labelled sample avatar: {exc}", file=sys.stderr)
-        return None, ["#FF8A3D", "#FFD45C", "#8FD694", "#FF9EB1"], "SAMPLE AVATAR"
-
-
 def load_icon_data() -> None:
     global ICON_DATA
     path = PROFILE / "icons.json"
@@ -449,10 +423,9 @@ def role_lines() -> list[str]:
     ]
 
 
-def hero(g: dict[str, object], avatar: str | None, colors: list[str], avatar_label: str) -> str:
+def hero(g: dict[str, object]) -> str:
     b = section_heading("01 / profile", "A little context before the code.", 1280)
     cx, cy = 250, 300
-    b += f'<defs><clipPath id="avatarClip"><circle cx="{cx}" cy="{cy}" r="104"/></clipPath></defs>'
     b += f'<circle cx="{cx}" cy="{cy}" r="126" fill="none" stroke="{COL["border"]}" stroke-width="1" stroke-dasharray="2 7"/>'
     b += f'<circle cx="{cx}" cy="{cy}" r="117" fill="none" stroke="url(#ringGradient)" stroke-width="2.5" stroke-dasharray="92 35 42 23" class="spin"/>'
     b += f'<circle cx="{cx}" cy="{cy}" r="111" fill="none" stroke="{COL["butter"]}" stroke-width="1" stroke-dasharray="7 8" class="spin"/>'
@@ -468,21 +441,7 @@ def hero(g: dict[str, object], avatar: str | None, colors: list[str], avatar_lab
         x2, y2 = cx + math.cos(angle) * (143 + (count / max_count) * 8), cy + math.sin(angle) * (143 + (count / max_count) * 8)
         b += line(x1, y1, x2, y2, HEAT[level], 3, 'stroke-linecap="round"')
     b += f'<circle cx="{cx}" cy="{cy}" r="104" fill="{COL["panel2"]}" stroke="{COL["border"]}"/>'
-    if avatar:
-        b += f'<image class="avatar-photo" x="{cx-104}" y="{cy-104}" width="208" height="208" href="{avatar}" clip-path="url(#avatarClip)" opacity=".12"><animate attributeName="opacity" values=".08;1;1;.08" keyTimes="0;.28;.72;1" dur="14s" repeatCount="indefinite"/></image>'
-        for index, color in enumerate(colors[:462]):
-            col, row = index % 22, index // 22
-            x, y = cx - 104 + col * 9.46, cy - 104 + row * 9.9
-            dx = ((index * 37) % 181) - 90
-            dy = ((index * 59) % 161) - 80
-            rot = ((index * 13) % 110) - 55
-            delay = (index % 80) * .009
-            b += (f'<rect class="avatar-tile" x="{x:.2f}" y="{y:.2f}" width="9.8" height="10.2" fill="{color}" '
-                  f'style="--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;animation:assemble 14s ease-in-out {delay:.3f}s infinite"/>')
-        b += f'<rect class="avatar-scan" x="{cx-105}" y="{cy-104}" width="210" height="208" fill="url(#shine)" clip-path="url(#avatarClip)"/>'
-    else:
-        b += f'<circle cx="{cx}" cy="{cy}" r="104" fill="#26292E"/>'
-        b += text(cx, cy + 14, "".join(word[0] for word in P["name"].split()), 50, COL["butter"], 800, BODY, 'text-anchor="middle"')
+    b += text(cx, cy + 16, "".join(word[0] for word in P["name"].split()), 52, COL["butter"], 800, BODY, 'text-anchor="middle"')
     b += f'<circle cx="{cx+74}" cy="{cy+76}" r="10" fill="{COL["sage"]}" stroke="{COL["bg"]}" stroke-width="4"/>'
     orbit_keys = ["react", "nextdotjs", "javascript", "typescript", "redux", "threedotjs", "nodedotjs", "figma"]
     b += f'<circle cx="{cx}" cy="{cy}" r="164" fill="none" stroke="{COL["border"]}" stroke-width="1" stroke-dasharray="4 6"/>'
@@ -502,7 +461,7 @@ def hero(g: dict[str, object], avatar: str | None, colors: list[str], avatar_lab
             b += f'<circle cx="{ix:.1f}" cy="{iy:.1f}" r="13" fill="{COL["panel"]}" stroke="{COL["border"]}"/>'
             b += icon(key, ix - 7, iy - 7, 14, dark_bg=True)
             b += "</g></g>"
-    b += text(73, 474, avatar_label, 9, COL["muted"], 600, MONO, 'letter-spacing="1"')
+    b += text(73, 474, f"@{USER.upper()}", 9, COL["muted"], 600, MONO, 'letter-spacing="1"')
     b += f'<path d="M67 495a8 8 0 0 1 16 0v7H67z" fill="{COL["panel2"]}" stroke="{COL["sage"]}"/>'
     b += text(91, 500, "FRONTEND · PRODUCT · CREATIVE WEB", 9, COL["sage"], 600, MONO)
     b += text(510, 119, "~/github $ whoami", 14, COL["sage"], 500, MONO)
@@ -540,14 +499,10 @@ def hero(g: dict[str, object], avatar: str | None, colors: list[str], avatar_lab
     return base(1280, 520, "Bhogyaan — GitHub profile", "Frontend software engineer profile and live GitHub highlights.", b).replace("</style>", style + "</style>", 1)
 
 
-def about(avatar: str | None) -> str:
+def about() -> str:
     b = section_heading("02 / About me", "The short version, in chat-bubble form.")
-    b += '<defs><clipPath id="miniAvatar"><circle cx="69" cy="104" r="20"/></clipPath></defs>'
     b += f'<circle cx="69" cy="104" r="20" fill="{COL["panel2"]}" stroke="{COL["border"]}"/>'
-    if avatar:
-        b += f'<image x="49" y="84" width="40" height="40" href="{avatar}" clip-path="url(#miniAvatar)"/>'
-    else:
-        b += text(69, 109, "B", 15, COL["butter"], 800, BODY, 'text-anchor="middle"')
+    b += text(69, 109, "B", 15, COL["butter"], 800, BODY, 'text-anchor="middle"')
     b += f'<circle cx="85" cy="119" r="5" fill="{COL["sage"]}"/>'
     b += text(100, 101, P["name"], 12, COL["text"], 700)
     b += text(100, 119, "online · usually replies in a commit", 10, COL["sage"], 500, MONO)
@@ -1051,7 +1006,7 @@ def coding_platforms() -> str:
         b += f'<g class="float" style="animation-delay:{i*.25:.2f}s">'
         b += rect(x, 108, 280, 210, color, 18, "none")
         b += f'<g clip-path="url(#cpCard{i})">'
-        b += f'<g opacity=".14">{icon(key, x + 168, 134, 128, "#0F1012")}</g>'
+        b += f'<g opacity=".14">{icon(key, x + 156, 132, 104, "#0F1012")}</g>'
         b += f'<rect x="{x}" y="108" width="120" height="210" fill="url(#shine)" opacity=".28" class="shine-sweep"/>'
         b += "</g>"
         b += text(x + 20, 148, name.upper(), 11, COL["bg"], 800, MONO)
@@ -1213,10 +1168,9 @@ def main() -> None:
     get_fonts()
     data = metrics()
     scrape_achievements(data)
-    avatar, colors, avatar_label = load_avatar()
     cards = [
-        (CARD_FILES[0], lambda: hero(data, avatar, colors, avatar_label)),
-        (CARD_FILES[1], lambda: about(avatar)),
+        (CARD_FILES[0], lambda: hero(data)),
+        (CARD_FILES[1], about),
         (CARD_FILES[2], tech_stack),
         (CARD_FILES[3], lambda: stats_half(data)),
         (CARD_FILES[4], lambda: languages_half(data)),
