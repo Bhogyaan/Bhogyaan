@@ -1,0 +1,225 @@
+{
+  "profile": {
+    "name": "N R Bhogyaan",
+    "headline": "Frontend Software Engineer",
+    "designation": "Associate Software Engineer",
+    "company": "Zevotria",
+    "location": "Madurai, Tamil Nadu, India",
+    "experience": "1.5+ years",
+    "email": "bhogyaannr@gmail.com",
+    "phone": "+91 8870750574",
+    "github_username": "Bhogyaan",
+    "github_url": "https://github.com/Bhogyaan",
+    "linkedin_url": "",
+    "portfolio_url": "",
+    "leetcode_url": "",
+    "codechef_url": "",
+    "geeksforgeeks_url": "",
+    "hackerrank_url": ""
+  },
+  "experience": [
+    {
+      "company": "Zevotria",
+      "role": "Associate Software Engineer",
+      "period": "July 2025 – Present",
+      "details": [
+        "React.js and Next.js development",
+        "Redux Toolkit and REST API integration",
+        "Authentication, authorization and dashboard workflows",
+        "Performance optimization and technical SEO",
+        "Intern mentoring and Chrome extension development",
+        "CI/CD workflows"
+      ]
+    },
+    {
+      "company": "MindVision Technologies",
+      "role": "MERN Stack Developer Intern",
+      "period": "January 2025 – June 2025",
+      "details": [
+        "React.js UI development and reusable components",
+        "Backend API integration",
+        "Node.js and MongoDB exposure"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "MCA",
+      "institution": "K.L.N College of Engineering",
+      "period": "2023–2025",
+      "result": "CGPA 8.3"
+    },
+    {
+      "degree": "B.Sc Computer Science",
+      "institution": "KLN Arts and Sciences College",
+      "period": "2019–2022",
+      "result": "CGPA 7.9"
+    }
+  ],
+  "technologies": {
+    "Frontend": [
+      "React.js",
+      "Next.js",
+      "JavaScript ES6+",
+      "Redux Toolkit",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS"
+    ],
+    "Animation & UI": [
+      "GSAP",
+      "Lenis",
+      "Framer Motion"
+    ],
+    "3D & Creative": [
+      "Three.js",
+      "React Three Fiber"
+    ],
+    "Video Engineering": [
+      "FFmpeg.wasm",
+      "WebCodecs API",
+      "Mediabunny"
+    ],
+    "Backend & Data": [
+      "Node.js",
+      "Express.js",
+      "PHP",
+      "REST APIs",
+      "Axios",
+      "MongoDB",
+      "MySQL"
+    ],
+    "DevOps & Tools": [
+      "Git",
+      "GitHub Actions",
+      "AWS",
+      "Vercel",
+      "Netlify",
+      "Render",
+      "Hostinger hPanel",
+      "Postman"
+    ],
+    "SEO & Other": [
+      "Technical SEO",
+      "Core Web Vitals",
+      "sitemap.xml",
+      "robots.txt",
+      "Chrome Extensions",
+      "React Native",
+      "Expo",
+      "Figma"
+    ]
+  },
+  "projects": [
+    {
+      "name": "Interactive 3D Visualization & Virtual Staging Platform",
+      "tag": "3D / CREATIVE ENGINEERING",
+      "stack": [
+        "React.js",
+        "Three.js",
+        "React Three Fiber",
+        "JavaScript"
+      ],
+      "features": [
+        "Asset library and transform gizmos",
+        "Scene management and real-time visualization",
+        "Camera motion paths, keyframes and FOV simulation",
+        "Rigged character playback"
+      ],
+      "repo_url": "",
+      "demo_url": ""
+    },
+    {
+      "name": "Multi-Storefront E-Commerce & Management Platform",
+      "tag": "COMMERCE / PRODUCT ENGINEERING",
+      "stack": [
+        "React.js",
+        "Vite",
+        "REST APIs",
+        "CMS",
+        "Payment Integration"
+      ],
+      "features": [
+        "Premium e-commerce and fashion rental storefronts",
+        "Admin CMS, inventory and customer management",
+        "Rentals, sales, shipping and returns",
+        "Transactions and automatic invoice generation/downloads"
+      ],
+      "repo_url": "",
+      "demo_url": ""
+    },
+    {
+      "name": "AI-Powered Career Development Platform",
+      "tag": "CAREER / AI-ASSISTED WORKFLOWS",
+      "stack": [
+        "React.js",
+        "JavaScript",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Resume editor, live preview and content management",
+        "Export workflows",
+        "Mock interview experience",
+        "Live speech transcription and response capture"
+      ],
+      "repo_url": "",
+      "demo_url": ""
+    },
+    {
+      "name": "Browser-Based Video Editing & Rendering Engine",
+      "tag": "BROWSER MEDIA ENGINEERING",
+      "stack": [
+        "React.js",
+        "JavaScript",
+        "FFmpeg.wasm",
+        "WebCodecs API",
+        "Mediabunny"
+      ],
+      "features": [
+        "Timeline-based editing interface",
+        "Local browser rendering and video encoding",
+        "480p through 4K export options",
+        "FPS and encoding presets"
+      ],
+      "repo_url": "",
+      "demo_url": ""
+    }
+  ],
+  "achievements": [
+    "Up to 4× page-load improvement",
+    "Application serving up to 1,000 users",
+    "Mentoring four interns",
+    "Chrome extension built from scratch and approved for store publication",
+    "GitHub Actions automation",
+    "Responsive interface development",
+    "Technical SEO implementation"
+  ],
+  "github": {
+    "username": "Bhogyaan",
+    "repository": "Bhogyaan"
+  },
+  "hosting_experience": {
+    "hands_on": [
+      "Website deployment",
+      "File Manager and FTP uploads",
+      "Domain and DNS configuration",
+      "Email account setup",
+      "React/Vite production builds",
+      "Website maintenance"
+    ],
+    "platforms": [
+      "Hostinger hPanel",
+      "GitHub Actions",
+      "AWS",
+      "Vercel",
+      "Netlify",
+      "Render"
+    ]
+  },
+  "learning": [
+    "Frontend performance and Core Web Vitals",
+    "Scalable application architecture",
+    "Interactive 3D web experiences",
+    "Browser-based media processing"
+  ]
+}
