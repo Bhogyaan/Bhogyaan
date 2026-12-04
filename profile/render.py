@@ -441,7 +441,7 @@ def hero(g: dict[str, object]) -> str:
         x2, y2 = cx + math.cos(angle) * (143 + (count / max_count) * 8), cy + math.sin(angle) * (143 + (count / max_count) * 8)
         b += line(x1, y1, x2, y2, HEAT[level], 3, 'stroke-linecap="round"')
     b += f'<circle cx="{cx}" cy="{cy}" r="104" fill="{COL["panel2"]}" stroke="{COL["border"]}"/>'
-    b += text(cx, cy + 16, "".join(word[0] for word in P["name"].split()), 52, COL["butter"], 800, BODY, 'text-anchor="middle"')
+    b += text(cx, cy + 16, "".join(word[0] for word in P["name"].split()), 50, COL["butter"], 800, BODY, 'text-anchor="middle"')
     b += f'<circle cx="{cx+74}" cy="{cy+76}" r="10" fill="{COL["sage"]}" stroke="{COL["bg"]}" stroke-width="4"/>'
     orbit_keys = ["react", "nextdotjs", "javascript", "typescript", "redux", "threedotjs", "nodedotjs", "figma"]
     b += f'<circle cx="{cx}" cy="{cy}" r="164" fill="none" stroke="{COL["border"]}" stroke-width="1" stroke-dasharray="4 6"/>'
@@ -461,7 +461,6 @@ def hero(g: dict[str, object]) -> str:
             b += f'<circle cx="{ix:.1f}" cy="{iy:.1f}" r="13" fill="{COL["panel"]}" stroke="{COL["border"]}"/>'
             b += icon(key, ix - 7, iy - 7, 14, dark_bg=True)
             b += "</g></g>"
-    b += text(73, 474, f"@{USER.upper()}", 9, COL["muted"], 600, MONO, 'letter-spacing="1"')
     b += f'<path d="M67 495a8 8 0 0 1 16 0v7H67z" fill="{COL["panel2"]}" stroke="{COL["sage"]}"/>'
     b += text(91, 500, "FRONTEND · PRODUCT · CREATIVE WEB", 9, COL["sage"], 600, MONO)
     b += text(510, 119, "~/github $ whoami", 14, COL["sage"], 500, MONO)
@@ -998,15 +997,15 @@ def coding_platforms() -> str:
     ]
     b += "<defs>"
     for i in range(4):
-        x = 36 + i * 306
+        x = 41 + i * 306
         b += f'<clipPath id="cpCard{i}"><rect x="{x}" y="108" width="280" height="210" rx="18"/></clipPath>'
     b += "</defs>"
     for i, (key, name, color, field) in enumerate(platforms):
-        x = 36 + i * 306
+        x = 41 + i * 306
         b += f'<g class="float" style="animation-delay:{i*.25:.2f}s">'
         b += rect(x, 108, 280, 210, color, 18, "none")
         b += f'<g clip-path="url(#cpCard{i})">'
-        b += f'<g opacity=".14">{icon(key, x + 156, 132, 104, "#0F1012")}</g>'
+        b += f'<g opacity=".14">{icon(key, x + 168, 134, 128, "#0F1012")}</g>'
         b += f'<rect x="{x}" y="108" width="120" height="210" fill="url(#shine)" opacity=".28" class="shine-sweep"/>'
         b += "</g>"
         b += text(x + 20, 148, name.upper(), 11, COL["bg"], 800, MONO)
@@ -1030,7 +1029,7 @@ def projects() -> str:
     b = section_heading("12 / Selected projects", "Four product builds, from spatial tools to browser media.")
     fills = [COL["orange"], COL["blush"], COL["sage"], COL["butter"]]
     for i, project in enumerate(CFG["projects"][:4]):
-        x, y = 36 + i * 306, 108
+        x, y = 41 + i * 306, 108
         fill = fills[i]
         name = project["name"]
         description = project["features"][0] + " · " + project["features"][1]
