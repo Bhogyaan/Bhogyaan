@@ -127,7 +127,7 @@ def projects():
  for i,p in enumerate(CFG["projects"]):
   x=30+(i%2)*475;y=88+(i//2)*100
   b+=R(x,y,445,86)+T(x+14,y+20,p["tag"],8,C["orange"],700,"monospace")+T(x+14,y+42,p["name"][:55],13,C["text"],700)+T(x+14,y+62," · ".join(p["stack"][:5]),9,C["muted"],500,"monospace")
-  b+=T(x+14,y+78,"LINKS CONFIGURED" if p["repo_url"] or p["demo_url"] else "REPOSITORY / DEMO NOT CONFIGURED",8,C["sage"] if p["repo_url"] else C["muted"],600,"monospace")
+  b+=T(x+14,y+78,"LINKS CONFIGURED" if p["repo_url"] or p["demo_url"] else "PROJECT / PRIVATE WORK",8,C["sage"] if p["repo_url"] else C["muted"],600,"monospace")
  return base("09 / Selected product work","Four product directions spanning commerce, 3D, career tools and media.",b,310)
 def stats(g):
  b=""
@@ -183,21 +183,21 @@ def make_readme():
 
 '''
  names=["01-hero","02-about","03-architecture","04-frontend","05-creative-engineering","06-video-engineering","07-backend","08-devops-hosting","09-projects","10-github-stats","11-contributions","12-career-timeline","13-achievements","14-connect"]
- for n in names:out+=f'<img src="profile/cards/{n}.svg" alt="{n.replace("-"," ").title()}" width="100%"/>\\n\\n'
- out+="## Engineering focus\\n\\n"
- for group,items in CFG["technologies"].items():out+=f'**{group}:** '+", ".join(items)+"  \\n"
- out+="\\n## Selected projects\\n\\n"
+ for n in names:out+=f'<img src="profile/cards/{n}.svg" alt="{n.replace("-"," ").title()}" width="100%"/>'+"\n\n"
+ out+="\n## Engineering focus\n\n"
+ for group,items in CFG["technologies"].items():out+=f'**{group}:** '+", ".join(items)+"  \n"
+ out+="\n## Selected projects\n\n"
  for pjt in CFG["projects"]:
-  out+=f'### {pjt["name"]}\\n\\n{pjt["tag"]}  \\n**Stack:** '+", ".join(pjt["stack"])+"  \\n\\n"
-  out+="\\n".join("- "+x for x in pjt["features"])+"\\n\\n"
-  out+=f'[Repository]({pjt["repo_url"]})  ' if pjt["repo_url"] else "_Repository link not configured._  "
-  out+=f'[Live demo]({pjt["demo_url"]})' if pjt["demo_url"] else "_Live demo not configured._"
-  out+="\\n\\n"
- out+="## Professional experience\\n\\n"
- for e in CFG["experience"]:out+=f'**{e["role"]} — {e["company"]}**  \\n{e["period"]}\\n\\n'+"\\n".join("- "+x for x in e["details"])+"\\n\\n"
- out+="## Education\\n\\n"
- for e in CFG["education"]:out+=f'**{e["degree"]} — {e["institution"]}** · {e["period"]} · {e["result"]}  \\n'
- out+=f'\\n## Contact\\n\\nEmail: [{p["email"]}](mailto:{p["email"]}) · [GitHub]({p["github_url"]})\\n\\n---\\n\\n<sub>GitHub metrics are sourced from GitHub APIs when available. Unavailable values are never fabricated.</sub>\\n'
+  out+=f'### {pjt["name"]}\n\n{pjt["tag"]}  \n**Stack:** '+", ".join(pjt["stack"])+"  \n\n"
+  out+="\n".join("- "+x for x in pjt["features"])+"\n\n"
+  out+=f'[Repository]({pjt["repo_url"]})  ' if pjt["repo_url"] else ""
+  out+=f'[Live demo]({pjt["demo_url"]})' if pjt["demo_url"] else ""
+  out+="\n\n"
+ out+="## Professional experience\n\n"
+ for e in CFG["experience"]:out+=f'**{e["role"]} — {e["company"]}**  \n{e["period"]}\n\n'+"\n".join("- "+x for x in e["details"])+"\n\n"
+ out+="## Education\n\n"
+ for e in CFG["education"]:out+=f'**{e["degree"]} — {e["institution"]}** · {e["period"]} · {e["result"]}  \n'
+ out+=f'\n## Contact\n\nEmail: [{p["email"]}](mailto:{p["email"]}) · [GitHub]({p["github_url"]})\n\n---\n\n<sub>GitHub metrics are sourced from GitHub APIs when available. Unavailable values are never fabricated.</sub>\n'
  (ROOT/"README.md").write_text(out,encoding="utf-8")
 def main():
  CARDS.mkdir(parents=True,exist_ok=True);g=metrics()
