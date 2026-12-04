@@ -33,8 +33,3 @@
 </p>
 <p align="center"><img src="profile/cards/14-footer.svg" alt="Footer" width="100%"/></p>
 
-### Profile notes
-
-- [GitHub profile](https://github.com/Bhogyaan) · GitHub metrics are fetched with GraphQL when `GITHUB_TOKEN` is available.
-- Missing platform counts and social/project URLs remain clearly marked until verified values are added to `config.json`.
-- Set `STATIC=1` to render a no-network preview; sample metrics and avatar are labelled.
