@@ -20,19 +20,30 @@
 
 ### Highlights
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Experience-1.5%2B_Years-17191D?style=for-the-badge&labelColor=0F1012&color=FF8A3D" alt="1.5+ years experience"/>
-  <img src="https://img.shields.io/badge/Page_Load-Up_to_4%C3%97_Faster-17191D?style=for-the-badge&labelColor=0F1012&color=FFD45C" alt="Up to 4x faster page load"/>
-  <img src="https://img.shields.io/badge/Mentorship-4_Interns-17191D?style=for-the-badge&labelColor=0F1012&color=8FD694" alt="Mentored 4 interns"/>
-  <img src="https://img.shields.io/badge/Scale-Up_to_1%2C000_Users-17191D?style=for-the-badge&labelColor=0F1012&color=FF9EB1" alt="Up to 1,000 users"/>
-  <img src="https://img.shields.io/badge/Chrome_Extension-Web_Store_Approved-17191D?style=for-the-badge&labelColor=0F1012&color=FF8A3D" alt="Chrome Web Store approved"/>
-</p>
-
-- **1.5+ years** building production interfaces with **React.js** and **Next.js**
-- Improved page-load performance by up to **4×** by reworking **Redux** state handling and refactoring components
-- Mentored **4 interns** across code reviews, feature branches, and pull requests
-- Worked on an application serving up to **1,000 users**
-- Built a **Chrome extension** from scratch through **Chrome Web Store approval**
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <strong>1.5+ Years</strong><br/>
+      <sub>React.js &amp; Next.js</sub>
+    </td>
+    <td align="center" width="20%">
+      <strong>Up to 4× Faster</strong><br/>
+      <sub>Redux &amp; Component Refactor</sub>
+    </td>
+    <td align="center" width="20%">
+      <strong>4 Interns</strong><br/>
+      <sub>Code Reviews &amp; PRs</sub>
+    </td>
+    <td align="center" width="20%">
+      <strong>1,000 Users</strong><br/>
+      <sub>Production App Scale</sub>
+    </td>
+    <td align="center" width="20%">
+      <strong>Web Store Approved</strong><br/>
+      <sub>Chrome Extension</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -41,16 +52,16 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <sub><code>01 / 3D &amp; SPATIAL</code></sub><br/>
-      <a href="https://bhogyaan.vercel.app/projects/3d-visualization-platform"><strong>3D Visualization &amp; Virtual Staging ↗</strong></a><br/><br/>
+      <img src="https://img.shields.io/badge/01-3D_%26_SPATIAL-FF8A3D?style=flat-square&labelColor=0F1012" alt="3D and Spatial"/><br/>
+      <strong>3D Visualization &amp; Virtual Staging</strong><br/><br/>
       Browser 3D scene editor with transform gizmos, keyframed camera motion paths, FOV simulation, and rigged character playback.<br/><br/>
       <img src="https://img.shields.io/badge/React.js-17191D?style=flat-square&logo=react&logoColor=FF8A3D" alt="React.js"/>
       <img src="https://img.shields.io/badge/Three.js-17191D?style=flat-square&logo=threedotjs&logoColor=F3EEE6" alt="Three.js"/>
       <img src="https://img.shields.io/badge/React_Three_Fiber-17191D?style=flat-square&logo=react&logoColor=FFD45C" alt="React Three Fiber"/>
     </td>
     <td width="50%" valign="top">
-      <sub><code>02 / BROWSER MEDIA</code></sub><br/>
-      <a href="https://bhogyaan.vercel.app/projects/browser-video-editor"><strong>Browser-Based Video Editing Engine ↗</strong></a><br/><br/>
+      <img src="https://img.shields.io/badge/02-BROWSER_MEDIA-FFD45C?style=flat-square&labelColor=0F1012" alt="Browser Media"/><br/>
+      <strong>Browser-Based Video Editing Engine</strong><br/><br/>
       Local timeline editor that renders and encodes 480p–4K video in the browser with no server upload.<br/><br/>
       <img src="https://img.shields.io/badge/React.js-17191D?style=flat-square&logo=react&logoColor=FF8A3D" alt="React.js"/>
       <img src="https://img.shields.io/badge/WebCodecs_API-17191D?style=flat-square&logo=googlechrome&logoColor=FFD45C" alt="WebCodecs API"/>
@@ -60,16 +71,16 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <sub><code>03 / E-COMMERCE</code></sub><br/>
-      <a href="https://bhogyaan.vercel.app/projects/multi-storefront-ecommerce"><strong>Multi-Storefront E-Commerce Platform ↗</strong></a><br/><br/>
+      <img src="https://img.shields.io/badge/03-E--COMMERCE-8FD694?style=flat-square&labelColor=0F1012" alt="E-Commerce"/><br/>
+      <strong>Multi-Storefront E-Commerce Platform</strong><br/><br/>
       Retail storefront, fashion rental storefront, and unified admin CMS on shared React components.<br/><br/>
       <img src="https://img.shields.io/badge/React.js-17191D?style=flat-square&logo=react&logoColor=FF8A3D" alt="React.js"/>
       <img src="https://img.shields.io/badge/Vite-17191D?style=flat-square&logo=vite&logoColor=FFD45C" alt="Vite"/>
       <img src="https://img.shields.io/badge/REST_APIs-17191D?style=flat-square&logo=postman&logoColor=8FD694" alt="REST APIs"/>
     </td>
     <td width="50%" valign="top">
-      <sub><code>04 / AI &amp; CAREER</code></sub><br/>
-      <a href="https://bhogyaan.vercel.app/projects/ai-career-platform"><strong>AI-Powered Career Development Platform ↗</strong></a><br/><br/>
+      <img src="https://img.shields.io/badge/04-AI_%26_CAREER-FF9EB1?style=flat-square&labelColor=0F1012" alt="AI and Career"/><br/>
+      <strong>AI-Powered Career Development Platform</strong><br/><br/>
       Live-preview resume editor paired with mock interviews and live speech transcription.<br/><br/>
       <img src="https://img.shields.io/badge/React.js-17191D?style=flat-square&logo=react&logoColor=FF8A3D" alt="React.js"/>
       <img src="https://img.shields.io/badge/Tailwind_CSS-17191D?style=flat-square&logo=tailwindcss&logoColor=8FD694" alt="Tailwind CSS"/>
