@@ -81,9 +81,16 @@ def icon(key: str, x: float, y: float, size: float, color: str | None = None, da
 
 def lighten(hexcolor: str) -> str:
     h = hexcolor.lstrip("#")
-    rgb = [int(h[i:i+2], 16) for i in (0, 2, 4)]
-    if max(rgb) < 95:
+    if len(h) != 6:
         return "#F3EEE6"
+    rgb = [int(h[i:i+2], 16) for i in (0, 2, 4)]
+    lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+    if lum < 45:
+        return "#F3EEE6"
+    if lum < 105:
+        # Lift dark brand colors (e.g. LinkedIn blue, MySQL, PHP) so they read clearly on dark panels.
+        rgb = [min(255, int(v + (243 - v) * 0.45)) for v in rgb]
+        return "#" + "".join(f"{v:02X}" for v in rgb)
     return "#" + h
 
 
@@ -124,7 +131,7 @@ def defs() -> str:
 <style>
 .float{{animation:float 5s ease-in-out infinite}}.pulse{{animation:pulse 2.4s ease-in-out infinite}}.spin{{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}}.shine-sweep{{animation:shine 4s ease-in-out infinite}}
 .typing{{animation:typing 1s steps(2,end) infinite}}.appear{{opacity:0;animation:appear 22s linear infinite}}
-@keyframes float{{50%{{transform:translateY(-5px)}}}}@keyframes pulse{{50%{{opacity:.45}}}}@keyframes spin{{to{{transform:rotate(360deg)}}}}
+@keyframes float{{50%{{transform:translateY(-5px)}}}}@keyframes pulse{{50%{{opacity:.45}}}}@keyframes spin{{to{{transform:rotate(360deg)}}}}@keyframes spinReverse{{to{{transform:rotate(-360deg)}}}}
 @keyframes shine{{0%,35%{{transform:translateX(-150%)}}70%,100%{{transform:translateX(150%)}}}}@keyframes typing{{50%{{opacity:.25}}}}
 @keyframes appear{{0%,4%{{opacity:0;transform:translateY(7px)}}6%,11%{{opacity:1;transform:translateY(0)}}13%,100%{{opacity:0}}}}
 @media(prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;scroll-behavior:auto!important}}.smil-motion{{display:none!important}}.still-motion{{display:inline!important}}.avatar-tile{{display:none!important}}.avatar-photo{{opacity:1!important}}.stat-value{{opacity:1!important}}.role-line{{opacity:0!important}}.role-3{{opacity:1!important}}.rank{{opacity:0!important}}.rank-0{{opacity:1!important}}}}
@@ -427,8 +434,8 @@ def hero(g: dict[str, object]) -> str:
     b = section_heading("01 / profile", "A little context before the code.", 1280)
     cx, cy = 250, 300
     b += f'<circle cx="{cx}" cy="{cy}" r="126" fill="none" stroke="{COL["border"]}" stroke-width="1" stroke-dasharray="2 7"/>'
-    b += f'<circle cx="{cx}" cy="{cy}" r="117" fill="none" stroke="url(#ringGradient)" stroke-width="2.5" stroke-dasharray="92 35 42 23" class="spin"/>'
-    b += f'<circle cx="{cx}" cy="{cy}" r="111" fill="none" stroke="{COL["butter"]}" stroke-width="1" stroke-dasharray="7 8" class="spin"/>'
+    b += f'<g transform="translate({cx} {cy})"><circle cx="0" cy="0" r="117" fill="none" stroke="url(#ringGradient)" stroke-width="2.5" stroke-dasharray="92 35 42 23" style="animation:spin 18s linear infinite"/>'
+    b += f'<circle cx="0" cy="0" r="111" fill="none" stroke="{COL["butter"]}" stroke-width="1" stroke-dasharray="7 8" style="animation:spinReverse 24s linear infinite"/></g>'
     days = list(g["days"])[-364:]
     while len(days) < 364:
         days.insert(0, {"contributionCount": 0})
@@ -560,7 +567,7 @@ def tech_ball(cx: float, cy: float, key: str, label: str, scale: float = 1) -> s
     radius = 20 * scale
     logo_size = 18 * scale
     brand = darken(ICON_DATA.get(key, {}).get("hex", "6B6257"))
-    b = f'<circle cx="{cx}" cy="{cy+3*scale}" r="{radius+1}" fill="#000" opacity=".36" filter="url(#shadow)"/>'
+    b = f'<circle cx="{cx}" cy="{cy+3*scale}" r="{radius+1}" fill="#000" opacity=".28"/>'
     b += f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="url(#creamBall)" stroke="#FFFDF8" stroke-opacity=".55" stroke-width="1"/>'
     b += f'<ellipse cx="{cx-radius*.28}" cy="{cy-radius*.46}" rx="{radius*.32}" ry="{radius*.12}" fill="#FFF" opacity=".78"/>'
     b += icon(key, cx - logo_size / 2, cy - logo_size / 2, logo_size, "#" + brand.lstrip("#"))
@@ -570,9 +577,10 @@ def tech_ball(cx: float, cy: float, key: str, label: str, scale: float = 1) -> s
 
 def tech_stack() -> str:
     b = section_heading("03 / Tech stack", "Thirty-six tools, arranged as a little orbiting system.")
-    b += '<defs><filter id="shadow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="3"/></filter>'
-    for i, color in enumerate((COL["orange"], COL["sage"], COL["butter"])):
-        b += f'<clipPath id="back{i}"><rect x="0" y="{114+i*126}" width="1280" height="54"/></clipPath><clipPath id="front{i}"><rect x="0" y="{168+i*126}" width="1280" height="56"/></clipPath>'
+    b += '<defs>'
+    for i in range(3):
+        cy = 170 + i * 126
+        b += f'<clipPath id="back{i}"><rect x="0" y="{cy-72}" width="1280" height="72"/></clipPath><clipPath id="front{i}"><rect x="0" y="{cy}" width="1280" height="74"/></clipPath>'
     b += "</defs>"
     groups = [
         ("01 / INTERFACE", COL["sage"], TECH[:12]),
@@ -581,7 +589,7 @@ def tech_stack() -> str:
     ]
     for ring, (label, color, items) in enumerate(groups):
         cy = 170 + ring * 126
-        b += f'<ellipse cx="640" cy="{cy}" rx="540" ry="48" fill="none" stroke="{color}" stroke-opacity=".5" stroke-dasharray="4 7" transform="rotate(-4 640 {cy})"/>'
+        b += f'<ellipse cx="640" cy="{cy}" rx="514" ry="42" fill="none" stroke="{color}" stroke-opacity=".5" stroke-dasharray="4 7"/>'
         b += text(38, cy - 39, label, 10, color, 700, MONO, 'letter-spacing="1"')
         for layer in ("back", "front"):
             b += f'<g class="smil-motion" clip-path="url(#{layer}{ring})">'
@@ -645,7 +653,7 @@ def stats_half(g: dict[str, object]) -> str:
     ranks = ["S", "A+", "A", "A-", "B+", "B"]
     start = ranks.index(rank_for(g))
     for i, rank in enumerate(ranks[start:] + ranks[:start]):
-        b += (f'<text x="514" y="175" fill="#FFF4CC" font-size="27" font-weight="800" font-family="{BODY}" '
+        b += (f'<text x="514" y="175" fill="#18140E" font-size="27" font-weight="800" font-family="{BODY}" '
               f'text-anchor="middle" class="rank rank-{i}" style="opacity:0">{rank}</text>')
     b += text(514, 238, "ACTIVITY TIERS", 9, COL["butter"], 700, MONO, 'text-anchor="middle"')
     b += text(514, 256, "illustrative score model", 8, COL["muted"], 500, MONO, 'text-anchor="middle"')
@@ -655,7 +663,7 @@ def stats_half(g: dict[str, object]) -> str:
            ".stat-value{opacity:0;animation:value-pop .45s ease-out .9s both}"
            "@keyframes bar-rise{from{transform:scaleY(.08);opacity:.3}to{transform:none;opacity:1}}"
            "@keyframes value-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"
-           ".rank{opacity:0;animation:coin 36s linear infinite}"
+           ".rank{opacity:0;transform-box:fill-box;transform-origin:center;animation:coin 36s linear infinite}"
            ".rank-0{animation-name:coin-first}")
     css += "".join(f".rank-{i}{{animation-delay:{i*6}s}}" for i in range(6))
     css += ("@keyframes coin-first{0%,15.5%{opacity:1;transform:scaleX(1)}16.66%,98.8%{opacity:0;transform:scaleX(.05)}100%{opacity:1;transform:scaleX(1)}}"
@@ -700,10 +708,12 @@ def languages_half(g: dict[str, object]) -> str:
     for i, lang in enumerate(languages):
         share = int(lang["bytes"]) / total
         end = angle + share * 2 * math.pi
-        fill = darken(str(lang.get("color") or palette[i % len(palette)]).lstrip("#"))
-        b += f'<g class="donut-drop" style="animation-delay:{i*.22:.2f}s">'
+        raw_hex = str(lang.get("color") or palette[i % len(palette)]).lstrip("#")
+        fill = lighten(raw_hex)
+        side_fill = darken(fill.lstrip("#"))
+        b += f'<g class="donut-drop" style="animation-delay:{i*.14:.2f}s">'
         for depth in (16, 12, 8, 4):
-            b += f'<path d="{sector(cx,cy+depth,r,angle,end)}" fill="{fill}" opacity=".55"/>'
+            b += f'<path d="{sector(cx,cy+depth,r,angle,end)}" fill="{side_fill}" opacity=".45"/>'
         if i == 0:
             b += f'<g class="lang-top"><path d="{sector(cx,cy,r,angle,end)}" fill="{fill}" stroke="{COL["bg"]}" stroke-width="2"/></g>'
         else:
@@ -717,7 +727,7 @@ def languages_half(g: dict[str, object]) -> str:
     legend = languages[:6] if has_language_data else [{"name": "Awaiting live language data", "bytes": 0, "color": "A29C94"}]
     for i, lang in enumerate(legend):
         y = 142 + i * 39
-        color = darken(str(lang.get("color") or palette[i % len(palette)]).lstrip("#"))
+        color = lighten(str(lang.get("color") or palette[i % len(palette)]).lstrip("#"))
         pct = int(int(lang["bytes"]) / total * 100) if has_language_data else 0
         b += f'<circle cx="316" cy="{y-4}" r="5" fill="{color}"/>'
         b += text(331, y, lang["name"], 11, COL["text"], 600)
@@ -725,9 +735,9 @@ def languages_half(g: dict[str, object]) -> str:
         b += rect(331, y + 8, 250, 4, COL["border"], 2, "none")
         b += f'<rect x="331" y="{y+8}" width="{250*pct/100:.2f}" height="4" rx="2" fill="{color}"/>'
     b += text(35, 371, "SOURCE · " + ("SAMPLE" if SAMPLE else "GITHUB LANGUAGE BYTES"), 8, COL["muted"], 500, MONO)
-    css = (".donut-drop{transform-box:fill-box;transform-origin:center;animation:donut-in 10s cubic-bezier(.2,.8,.2,1) infinite}"
+    css = (".donut-drop{transform-box:fill-box;transform-origin:center;animation:donut-in .9s cubic-bezier(.2,.8,.2,1) both}"
            ".lang-top{animation:donut-lift 6s ease-in-out infinite}"
-           "@keyframes donut-in{0%,100%{opacity:1;transform:translateY(0)}8%{opacity:0;transform:translateY(-28px)}18%,88%{opacity:1;transform:translateY(0)}}"
+           "@keyframes donut-in{0%{opacity:0;transform:translateY(-22px)}100%{opacity:1;transform:translateY(0)}}"
            "@keyframes donut-lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}")
     return base(630, 395, "Most used languages", "Language proportions based on public repository language bytes.", b).replace("</style>", css + "</style>", 1)
 
@@ -818,9 +828,10 @@ def tetris(g: dict[str, object]) -> str:
             delay = col * .025 + row * .008
             cls = "today-cell" if item.get("date") == today else ""
             b += (f'<rect class="tetris-cell {cls}" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" '
-                  f'fill="{HEAT[level]}" mask="url(#gridLight)" style="--delay:{delay:.3f}s"><title>{esc(item.get("date") or "No date")}: {count} contributions</title></rect>')
+                  f'fill="{HEAT[level]}" style="--delay:{delay:.3f}s"><title>{esc(item.get("date") or "No date")}: {count} contributions</title></rect>')
     # Crane rail, travelling trolley and a small suspended block.
-    b += '<defs><mask id="gridLight" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="380"><rect x="0" y="0" width="1280" height="380" fill="#CFCFCF"/><rect class="grid-sweep" x="0" y="120" width="110" height="175" fill="white"/></mask></defs>'
+    b += '<defs><clipPath id="gridArea"><rect x="110" y="124" width="905" height="122" rx="4"/></clipPath></defs>'
+    b += '<rect class="grid-sweep" x="0" y="124" width="90" height="122" fill="url(#shine)" opacity=".28" clip-path="url(#gridArea)"/>'
     b += line(110, 78, 1002, 78, COL["border"], 5)
     b += f'<g class="smil-motion"><g><rect x="110" y="66" width="35" height="20" rx="5" fill="{COL["butter"]}"/><path d="M121 86v16m14-16v16m-14 0q7 11 14 0" fill="none" stroke="{COL["butter"]}" stroke-width="3"/><rect x="122" y="103" width="12" height="12" rx="2" fill="{COL["orange"]}"/><animateTransform attributeName="transform" type="translate" values="0 0;857 0;857 0;0 0" keyTimes="0;.38;.65;1" dur="16s" repeatCount="indefinite"/></g></g>'
     b += '<g class="still-motion"><rect x="550" y="66" width="35" height="20" rx="5" fill="#FFD45C"/><path d="M561 86v16m14-16v16m-14 0q7 11 14 0" fill="none" stroke="#FFD45C" stroke-width="3"/><rect x="562" y="103" width="12" height="12" rx="2" fill="#FF8A3D"/></g>'
@@ -835,10 +846,11 @@ def tetris(g: dict[str, object]) -> str:
     b += text(1031, 304, f'{g["contributions"] or "—"} contributions this year', 11, COL["sage"], 600, MONO)
     if SAMPLE:
         b += text(1245, 342, "ILLUSTRATIVE SAMPLE GRID", 8, COL["orange"], 600, MONO, 'text-anchor="end"')
-    css = ("@keyframes tetris-drop{0%{transform:translateY(-24px);opacity:0}10%{transform:translateY(2px);opacity:1}13%{transform:translateY(-2px)}16%,68%{transform:translateY(0);opacity:1}76%,100%{transform:translateY(12px) scale(1.12);opacity:0}}"
-           ".tetris-cell{animation:tetris-drop 16s cubic-bezier(.2,.8,.2,1) var(--delay) infinite;transform-box:fill-box;transform-origin:center}"
-           ".today-cell{animation:tetris-drop 16s cubic-bezier(.2,.8,.2,1) var(--delay) infinite,pulse 1.3s ease-in-out infinite;stroke:#FFD45C;stroke-width:1}"
-           "@keyframes gridSweep{from{transform:translateX(-100px)}to{transform:translateX(1200px)}}.grid-sweep{animation:gridSweep 16s linear infinite}")
+    css = ("@keyframes tetris-drop{0%{transform:translateY(-22px);opacity:0}65%{transform:translateY(2px);opacity:1}85%{transform:translateY(-1px)}100%{transform:translateY(0);opacity:1}}"
+           "@keyframes today-glow{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}"
+           ".tetris-cell{animation:tetris-drop 1.1s cubic-bezier(.2,.8,.2,1) var(--delay) both;transform-box:fill-box;transform-origin:center}"
+           ".today-cell{animation:tetris-drop 1.1s cubic-bezier(.2,.8,.2,1) var(--delay) both,today-glow 1.8s ease-in-out 1.4s infinite;stroke:#FFD45C;stroke-width:1.4}"
+           "@keyframes gridSweep{from{transform:translateX(-100px)}to{transform:translateX(1150px)}}.grid-sweep{animation:gridSweep 12s linear infinite}")
     return base(1280, 380, "Contribution Tetris", "Animated GitHub contribution grid, with a crane above the board.", b).replace("</style>", css + "</style>", 1)
 
 
@@ -855,7 +867,7 @@ def activity(g: dict[str, object]) -> str:
         points.append((x0 + i * dx, y0 - 20 - math.log1p(value) / math.log1p(max_count) * 112))
     roof = " ".join(("M" if i == 0 else "L") + f"{x:.1f} {y:.1f}" for i, (x, y) in enumerate(points))
     ridge = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    b += '<defs><linearGradient id="ribbonFront" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFD45C"/><stop offset=".55" stop-color="#FFB44D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient><linearGradient id="ribbonRoof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE99A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient><mask id="sweepMask"><rect width="100%" height="100%" fill="white"/><rect class="activity-sweep" x="-80" y="80" width="130" height="230" fill="url(#shine)"/></mask></defs>'
+    b += '<defs><linearGradient id="ribbonFront" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFD45C"/><stop offset=".55" stop-color="#FFB44D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient><linearGradient id="ribbonRoof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE99A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient><clipPath id="ribbonClip"><path d="' + roof + f'L{x0+59*dx} {y0}L{x0} {y0}Z"/></clipPath></defs>'
     b += '<g class="ribbon-rise">'
     b += f'<path d="{roof}L{x0+59*dx} {y0}L{x0} {y0}Z" fill="url(#ribbonFront)" opacity=".92"/>'
     for i, ((x1, y1), (x2, y2)) in enumerate(zip(points, points[1:])):
@@ -866,7 +878,8 @@ def activity(g: dict[str, object]) -> str:
         color = "#" + "".join(f"{channel:02X}" for channel in rgb)
         b += (f'<polygon points="{x1:.1f},{y1:.1f} {x2:.1f},{y2:.1f} '
               f'{x2:.1f},{y2+13:.1f} {x1:.1f},{y1+13:.1f}" fill="{color}" opacity=".94"/>')
-    b += f'<path d="{roof}" fill="none" stroke="url(#ribbonRoof)" stroke-width="8" stroke-linejoin="round" mask="url(#sweepMask)"/>'
+    b += f'<rect class="activity-sweep" x="-80" y="80" width="130" height="230" fill="url(#shine)" opacity=".35" clip-path="url(#ribbonClip)"/>'
+    b += f'<path d="{roof}" fill="none" stroke="url(#ribbonRoof)" stroke-width="8" stroke-linejoin="round"/>'
     for i in range(0, 61, 5):
         x = x0 + i * dx
         b += line(x, 164, x + 36, y0 + 1, COL["border"], .8, 'opacity=".55"')
@@ -885,8 +898,8 @@ def activity(g: dict[str, object]) -> str:
     b += text(95, 328, days[0].get("date") or "60 DAYS AGO", 9, COL["muted"], 500, MONO)
     b += text(1164, 328, days[-1].get("date") or "TODAY", 9, COL["muted"], 500, MONO, 'text-anchor="end"')
     css = ("@keyframes activitySweep{from{transform:translateX(-100px)}to{transform:translateX(1300px)}}.activity-sweep{animation:activitySweep 8s linear infinite}"
-           ".ribbon-rise{transform-box:fill-box;transform-origin:bottom;animation:ribbonRise 10s cubic-bezier(.2,.8,.2,1) infinite}"
-           "@keyframes ribbonRise{0%,75%{opacity:1;transform:translateY(0)}85%{opacity:.2;transform:translateY(90px)}95%,100%{opacity:1;transform:translateY(0)}}")
+           ".ribbon-rise{transform-box:fill-box;transform-origin:bottom;animation:ribbonRise 1.1s cubic-bezier(.2,.8,.2,1) both}"
+           "@keyframes ribbonRise{0%{opacity:0;transform:translateY(36px)}100%{opacity:1;transform:translateY(0)}}")
     return base(1280, 370, "Contribution activity ribbon", "A sixty-day 3D-style activity ribbon with a moving ridge marker.", b).replace("</style>", css + "</style>", 1)
 
 
@@ -925,7 +938,7 @@ def trophy(g: dict[str, object]) -> str:
         b += f'<g class="float" style="animation-delay:{i*.2:.2f}s">'
         b += f'<path d="M{x+77} {y+12}h48l-4 38q-20 20-40 0z" fill="url(#{metal})" stroke="{metal_color}"/>'
         b += f'<path d="M{x+78} {y+18}h-25q0 32 40 36m30-36h25q0 32-40 36" fill="none" stroke="url(#{metal})" stroke-width="9"/>'
-        b += text(x + 101, y + 41, ["I", "II", "III", "IV", "V", "VI", "VII"][i], 12, "#FFF4CC", 800, MONO, 'text-anchor="middle"')
+        b += text(x + 101, y + 41, ["I", "II", "III", "IV", "V", "VI", "VII"][i], 12, "#18140E", 800, MONO, 'text-anchor="middle"')
         b += '</g>'
         b += f'<path d="M{x+99} {y+56}v22m-21 6h42l8 13h-58z" fill="url(#{metal})" stroke="{COL["border"]}"/>'
         b += rect(x + 12, y + 110, 178, 8, COL["border"], 4, "none")
@@ -1189,8 +1202,9 @@ def main() -> None:
     for existing in CARDS.glob("*.svg"):
         if existing.name not in keep:
             existing.unlink()
-    readme()
-    print(f"Generated {len(cards)} cards and README.md ({data['source']}).")
+    if os.getenv("SKIP_README", "0") != "1":
+        readme()
+    print(f"Generated {len(cards)} cards ({data['source']}).")
 
 
 if __name__ == "__main__":
